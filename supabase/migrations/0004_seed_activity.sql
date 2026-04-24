@@ -1,0 +1,4 @@
+-- Rock Bottom Farm — Real Activity Log entries
+
+INSERT INTO activity_entries (property_id, entry_date, entry_type, title, details, performed_by_name, product_used) VALUES ((SELECT id FROM properties WHERE slug = 'rock-bottom-farm'), '2026-04-01'::date, 'FERTILIZE', 'All landscape beds', 'Applied 13-13-13 to all landscape beds across entire property. Good baseline — switch to targeted fertilizers per plant going forward.', 'Mark Wasmuth', '13-13-13 balanced granular fertilizer');
+INSERT INTO activity_entries (property_id, entry_date, entry_type, title, details, performed_by_name, product_used) VALUES ((SELECT id FROM properties WHERE slug = 'rock-bottom-farm'), '2026-04-01'::date, 'FERTILIZE', '9 acres pasture fescue', 'Applied manure with spreader to all 9 acres of horse pasture fescue fields. Counts as first N application of spring season.', 'Mark Wasmuth', 'Manure (composted)');

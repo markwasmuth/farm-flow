@@ -1,0 +1,113 @@
+// Mock data for development — mirrors real Rock Bottom Farm seed data
+// Replace with Supabase queries when database is wired
+
+import type {
+  Property, Zone, Asset, Plant, Equipment, Facility,
+  Task, TaskInstance, Vendor, VendorJob, EquipmentHourLog, ServiceRule,
+} from './types';
+
+const PROPERTY_ID = '00000000-0000-0000-0000-000000000001';
+
+export const mockProperty: Property = {
+  id: PROPERTY_ID,
+  name: 'Rock Bottom Farm',
+  slug: 'rock-bottom-farm',
+  description: 'Main property — Haw River, NC. Horses, goats, gardens, equipment, facilities.',
+  timezone: 'America/New_York',
+  status: 'active',
+  created_at: '2026-01-01T00:00:00Z',
+  updated_at: '2026-04-15T00:00:00Z',
+};
+
+export const mockZones: Zone[] = [
+  { id: 'z-001', property_id: PROPERTY_ID, parent_zone_id: null, name: 'North Garden', slug: 'north-garden', zone_type: 'garden', description: 'Primary vegetable garden beds', status: 'active', sort_order: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'z-002', property_id: PROPERTY_ID, parent_zone_id: null, name: 'Machine Shed', slug: 'machine-shed', zone_type: 'facility', description: 'Equipment storage and maintenance', status: 'active', sort_order: 2, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'z-003', property_id: PROPERTY_ID, parent_zone_id: null, name: 'Livestock Barn', slug: 'livestock-barn', zone_type: 'facility', description: 'Horses and goats', status: 'active', sort_order: 3, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'z-004', property_id: PROPERTY_ID, parent_zone_id: null, name: 'South Pasture', slug: 'south-pasture', zone_type: 'field', description: 'Lower pasture and perimeter fence', status: 'active', sort_order: 4, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'z-005', property_id: PROPERTY_ID, parent_zone_id: null, name: 'Orchard', slug: 'orchard', zone_type: 'garden', description: 'Apple and pear trees', status: 'active', sort_order: 5, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'z-006', property_id: PROPERTY_ID, parent_zone_id: null, name: 'Front Entry', slug: 'front-entry', zone_type: 'grounds', description: 'Driveway, front landscaping, mailbox area', status: 'active', sort_order: 6, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockAssets: Asset[] = [
+  // Plants
+  { id: 'a-001', property_id: PROPERTY_ID, zone_id: 'z-001', asset_type: 'plant', name: 'Red Russian Kale', status: 'active', description: 'Primary weekly harvest block', condition_status: 'good', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'a-002', property_id: PROPERTY_ID, zone_id: 'z-001', asset_type: 'plant', name: 'Genoese Basil', status: 'active', description: 'Needs transplant spacing review', condition_status: 'fair', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'a-003', property_id: PROPERTY_ID, zone_id: 'z-005', asset_type: 'plant', name: 'Honeycrisp Apple', status: 'active', description: 'Watch for pruning window', condition_status: 'good', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Equipment
+  { id: 'a-004', property_id: PROPERTY_ID, zone_id: 'z-002', asset_type: 'equipment', name: 'John Deere 50G', status: 'active', description: 'Excavator — primary earth-moving', condition_status: 'fair', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'a-005', property_id: PROPERTY_ID, zone_id: 'z-001', asset_type: 'equipment', name: 'Rain Bird DPT-100', status: 'active', description: 'Drip pressure tester', condition_status: 'good', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'a-006', property_id: PROPERTY_ID, zone_id: 'z-004', asset_type: 'equipment', name: 'Bush Hog BH216', status: 'active', description: 'Pasture mower — spring cleanup', condition_status: 'good', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Facilities
+  { id: 'a-007', property_id: PROPERTY_ID, zone_id: 'z-004', asset_type: 'facility', name: 'South Perimeter Fence', status: 'active', description: 'Board fence — needs paint and post check', condition_status: 'fair', is_problem_spot: false, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'a-008', property_id: PROPERTY_ID, zone_id: 'z-001', asset_type: 'infrastructure', name: 'North Garden Drip Line', status: 'active', description: 'Buried drip irrigation — installed 2024', condition_status: 'unknown', is_problem_spot: false, is_hidden_infrastructure: true, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Problem spot
+  { id: 'a-009', property_id: PROPERTY_ID, zone_id: 'z-006', asset_type: 'other', name: 'Driveway Washout Area', status: 'active', description: 'Recurring erosion at curve — needs grading and drainage fix', condition_status: 'poor', is_problem_spot: true, is_hidden_infrastructure: false, external_ref: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockPlants: Plant[] = [
+  { id: 'p-001', asset_id: 'a-001', plant_type: 'vegetable', common_name: 'Red Russian Kale', scientific_name: 'Brassica oleracea', variety: 'Red Russian', quantity: 240, unit: 'plants', planted_at: '2026-03-01', condition_status: 'Active', irrigation_status: 'Optimal', care_notes: 'Primary weekly harvest block.', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'p-002', asset_id: 'a-002', plant_type: 'herb', common_name: 'Genoese Basil', scientific_name: 'Ocimum basilicum', variety: 'Genoese', quantity: 500, unit: 'seedlings', planted_at: '2026-03-15', condition_status: 'Seedling', irrigation_status: 'Due 4h', care_notes: 'Needs transplant spacing review.', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'p-003', asset_id: 'a-003', plant_type: 'fruit_tree', common_name: 'Honeycrisp Apple', scientific_name: 'Malus domestica', variety: 'Honeycrisp', quantity: 42, unit: 'trees', planted_at: '2024-11-01', condition_status: 'Dormant', irrigation_status: 'Low Need', care_notes: 'Watch for pruning window in late winter.', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockEquipment: Equipment[] = [
+  { id: 'e-001', asset_id: 'a-004', equipment_type: 'Excavator', make: 'John Deere', model: '50G', serial_number: null, purchase_date: null, current_hours: 246, last_service_at_hours: 125, next_service_at_hours: 250, service_status: 'due_soon', maintenance_notes: 'Oil change due before next field trenching job.', service_research_status: 'confirmed_from_web', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'e-002', asset_id: 'a-005', equipment_type: 'Irrigation Tool', make: 'Rain Bird', model: 'DPT-100', serial_number: null, purchase_date: null, current_hours: 18, last_service_at_hours: 0, next_service_at_hours: 50, service_status: 'current', maintenance_notes: 'Stored in the blue irrigation tote.', service_research_status: 'manual', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'e-003', asset_id: 'a-006', equipment_type: 'Cutting Deck', make: 'Bush Hog', model: 'BH216', serial_number: null, purchase_date: null, current_hours: 92, last_service_at_hours: 0, next_service_at_hours: 100, service_status: 'due_soon', maintenance_notes: 'Currently assigned to spring perimeter cleanup.', service_research_status: 'needs_lookup', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockFacilities: Facility[] = [
+  { id: 'f-001', asset_id: 'a-007', facility_type: 'fence', building_class: null, utility_notes: null, maintenance_notes: 'Board fence — needs paint and post check', installed_date: '2022-06-01', installed_by: 'Henderson Fencing', promised_specs: '4-board white oak, 8ft spacing, treated posts', actual_outcome: 'Installed as promised, some posts shifted year 2', issues_emerged: 'Two posts leaning after heavy rain spring 2025', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockTasks: Task[] = [
+  { id: 't-001', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-008', title: 'North Garden Drip Line Inspection', description: 'Walk the drip line, check emitters and valves, note any leaks before next watering cycle.', category: 'inspection', task_type: null, priority: 'high', status: 'active', recurrence_rule: 'monthly', start_date: '2026-04-01', end_date: null, default_assignee_name: 'Mark', default_triage_status: 'soon', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 't-002', property_id: PROPERTY_ID, zone_id: 'z-002', asset_id: 'a-004', title: 'Tractor Oil Change (John Deere 50G)', description: 'Complete oil change, grease fittings, inspect belts, log service hours.', category: 'vendor_work', task_type: null, priority: 'high', status: 'active', recurrence_rule: null, start_date: '2026-04-10', end_date: null, default_assignee_name: null, default_triage_status: 'urgent', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 't-003', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-002', title: 'Transplant Basil Seedlings', description: 'Move Genoese basil from seed trays to garden beds. Check spacing.', category: 'transplanting', task_type: null, priority: 'medium', status: 'active', recurrence_rule: null, start_date: '2026-04-18', end_date: null, default_assignee_name: 'Mark', default_triage_status: 'soon', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 't-004', property_id: PROPERTY_ID, zone_id: 'z-004', asset_id: 'a-007', title: 'South Fence Post Repair', description: 'Fix two leaning posts on south perimeter. May need vendor if posts are rotted.', category: 'general', task_type: null, priority: 'medium', status: 'active', recurrence_rule: null, start_date: '2026-04-12', end_date: null, default_assignee_name: null, default_triage_status: 'soon', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 't-005', property_id: PROPERTY_ID, zone_id: 'z-006', asset_id: 'a-009', title: 'Driveway Washout Grading', description: 'Grade the washout area at curve. Need gravel and possibly drainage pipe.', category: 'general', task_type: null, priority: 'high', status: 'active', recurrence_rule: null, start_date: '2026-04-08', end_date: null, default_assignee_name: null, default_triage_status: 'urgent', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 't-006', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-001', title: 'Weekly Kale Harvest', description: 'Harvest mature kale leaves for weekly use.', category: 'harvesting', task_type: null, priority: 'medium', status: 'active', recurrence_rule: 'weekly', start_date: '2026-04-07', end_date: null, default_assignee_name: 'Mark', default_triage_status: 'soon', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 't-007', property_id: PROPERTY_ID, zone_id: 'z-004', asset_id: 'a-006', title: 'Spring Pasture Mowing', description: 'First mow of the season. Check mower blades before starting.', category: 'mowing', task_type: null, priority: 'medium', status: 'active', recurrence_rule: null, start_date: '2026-04-20', end_date: null, default_assignee_name: 'Mark', default_triage_status: 'later', source_type: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockTaskInstances: TaskInstance[] = [
+  // Overdue — drip line inspection
+  { id: 'ti-001', task_id: 't-001', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-008', due_at: '2026-04-10T09:00:00Z', scheduled_for_date: '2026-04-10', status: 'overdue', triage_status: 'urgent', why_it_matters: 'Drip system not checked since March. Watering season active.', external_deadline: null, external_deadline_type: null, blocked_reason: null, assigned_to: 'Mark', completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Waiting on vendor — tractor oil change
+  { id: 'ti-002', task_id: 't-002', property_id: PROPERTY_ID, zone_id: 'z-002', asset_id: 'a-004', due_at: '2026-04-12T09:00:00Z', scheduled_for_date: '2026-04-12', status: 'waiting_on_vendor', triage_status: 'urgent', why_it_matters: 'Only 4 hours until service threshold. Next trenching job Friday.', external_deadline: null, external_deadline_type: null, blocked_reason: null, assigned_to: null, completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Due today — transplant basil
+  { id: 'ti-003', task_id: 't-003', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-002', due_at: '2026-04-15T09:00:00Z', scheduled_for_date: '2026-04-15', status: 'due', triage_status: 'soon', why_it_matters: 'Seedlings are outgrowing trays. Transplant window is this week.', external_deadline: '2026-04-20', external_deadline_type: 'seasonal', blocked_reason: null, assigned_to: 'Mark', completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Blocked — fence repair
+  { id: 'ti-004', task_id: 't-004', property_id: PROPERTY_ID, zone_id: 'z-004', asset_id: 'a-007', due_at: '2026-04-14T09:00:00Z', scheduled_for_date: '2026-04-14', status: 'blocked', triage_status: 'soon', why_it_matters: 'Posts may be rotted — need to inspect before deciding DIY vs vendor.', external_deadline: null, external_deadline_type: null, blocked_reason: 'Need to inspect post condition before ordering materials', assigned_to: null, completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Waiting on vendor — driveway grading
+  { id: 'ti-005', task_id: 't-005', property_id: PROPERTY_ID, zone_id: 'z-006', asset_id: 'a-009', due_at: '2026-04-09T09:00:00Z', scheduled_for_date: '2026-04-09', status: 'waiting_on_vendor', triage_status: 'urgent', why_it_matters: 'Washout getting worse with spring rain. Vendor scheduled for this week.', external_deadline: '2026-04-22', external_deadline_type: 'weather', blocked_reason: null, assigned_to: null, completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Due today — kale harvest
+  { id: 'ti-006', task_id: 't-006', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-001', due_at: '2026-04-15T07:00:00Z', scheduled_for_date: '2026-04-15', status: 'due', triage_status: 'soon', why_it_matters: 'Weekly harvest — mature leaves ready.', external_deadline: null, external_deadline_type: null, blocked_reason: null, assigned_to: 'Mark', completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-07T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Planned — pasture mowing
+  { id: 'ti-007', task_id: 't-007', property_id: PROPERTY_ID, zone_id: 'z-004', asset_id: 'a-006', due_at: '2026-04-20T09:00:00Z', scheduled_for_date: '2026-04-20', status: 'planned', triage_status: 'later', why_it_matters: 'First mow of season. Not urgent yet.', external_deadline: null, external_deadline_type: null, blocked_reason: null, assigned_to: 'Mark', completed_at: null, completed_by_name: null, completion_notes: null, anomaly_flag: false, follow_up_date: null, verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-04-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  // Completed with follow-up needed
+  { id: 'ti-008', task_id: 't-001', property_id: PROPERTY_ID, zone_id: 'z-001', asset_id: 'a-008', due_at: '2026-03-10T09:00:00Z', scheduled_for_date: '2026-03-10', status: 'follow_up_needed', triage_status: null, why_it_matters: null, external_deadline: null, external_deadline_type: null, blocked_reason: null, assigned_to: 'Mark', completed_at: '2026-03-10T14:30:00Z', completed_by_name: 'Mark', completion_notes: 'Found two clogged emitters near bed 3. Cleared them. Should check again in 2 weeks.', anomaly_flag: true, follow_up_date: '2026-04-15', verify_result_date: null, source_calendar: null, google_sync_status: null, google_external_id: null, created_at: '2026-03-01T00:00:00Z', updated_at: '2026-03-10T14:30:00Z' },
+];
+
+export const mockVendors: Vendor[] = [
+  { id: 'v-001', property_id: PROPERTY_ID, name: 'Henderson Fencing', vendor_type: 'fencing', contact_name: 'Mike Henderson', phone: '336-555-0142', email: null, notes: 'Good work, sometimes slow to schedule.', preferred_schedule_notes: 'Call Mon-Fri before noon', status: 'active', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'v-002', property_id: PROPERTY_ID, name: 'B&T Equipment Service', vendor_type: 'equipment_service', contact_name: 'Bobby Thompson', phone: '336-555-0188', email: 'bt@btequipment.com', notes: 'Handles John Deere and Bush Hog service.', preferred_schedule_notes: 'Book 1 week ahead', status: 'active', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'v-003', property_id: PROPERTY_ID, name: 'Harris Grading & Gravel', vendor_type: 'grading', contact_name: null, phone: '336-555-0201', email: null, notes: 'Used for driveway work last year. Decent pricing.', preferred_schedule_notes: null, status: 'active', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockVendorJobs: VendorJob[] = [
+  { id: 'vj-001', property_id: PROPERTY_ID, vendor_id: 'v-002', asset_id: 'a-004', zone_id: 'z-002', task_instance_id: 'ti-002', job_type: 'service', title: 'John Deere 50G Oil Change', description: 'Full oil change + grease + belt inspection', status: 'scheduled', requested_at: '2026-04-10T10:00:00Z', contacted_at: '2026-04-10T14:00:00Z', scheduled_for: '2026-04-16T09:00:00Z', completed_at: null, promised_scope: 'Oil change, grease fittings, belt inspection, fluid top-off', actual_scope: null, failure_notes: null, follow_up_date: null, latest_update: 'Bobby confirmed Wednesday 9 AM.', created_at: '2026-04-10T10:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'vj-002', property_id: PROPERTY_ID, vendor_id: 'v-003', asset_id: 'a-009', zone_id: 'z-006', task_instance_id: 'ti-005', job_type: 'grading', title: 'Driveway Washout Repair', description: 'Grade washout area, add gravel, consider drainage pipe', status: 'waiting_on_vendor', requested_at: '2026-04-08T08:00:00Z', contacted_at: '2026-04-08T11:00:00Z', scheduled_for: null, completed_at: null, promised_scope: 'Grade area, 3 loads gravel, French drain if needed', actual_scope: null, failure_notes: null, follow_up_date: '2026-04-17', latest_update: 'Said he\'d call back with a date. No callback yet.', created_at: '2026-04-08T08:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];
+
+export const mockHourLogs: EquipmentHourLog[] = [
+  { id: 'hl-001', equipment_id: 'e-001', logged_at: '2026-03-08T16:00:00Z', entry_date: '2026-03-08', hours_added: 121, resulting_total_hours: 246, note: 'Post trenching update', created_at: '2026-03-08T16:00:00Z' },
+  { id: 'hl-002', equipment_id: 'e-002', logged_at: '2026-02-20T10:00:00Z', entry_date: '2026-02-20', hours_added: 18, resulting_total_hours: 18, note: 'Season startup check', created_at: '2026-02-20T10:00:00Z' },
+  { id: 'hl-003', equipment_id: 'e-003', logged_at: '2026-03-29T15:00:00Z', entry_date: '2026-03-29', hours_added: 92, resulting_total_hours: 92, note: 'Spring cleanup cycle', created_at: '2026-03-29T15:00:00Z' },
+];
+
+export const mockServiceRules: ServiceRule[] = [
+  { id: 'sr-001', equipment_id: 'e-001', service_type: 'Oil Change', interval_hours: 125, interval_days: null, last_completed_at_hours: 125, last_completed_at_date: '2026-01-15', next_due_at_hours: 250, next_due_at_date: null, source: 'confirmed_from_web', is_confirmed: true, notes: 'Use 10W-30 per manual', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'sr-002', equipment_id: 'e-001', service_type: 'Air Filter', interval_hours: 250, interval_days: null, last_completed_at_hours: 125, last_completed_at_date: '2026-01-15', next_due_at_hours: 375, next_due_at_date: null, source: 'confirmed_from_web', is_confirmed: true, notes: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+  { id: 'sr-003', equipment_id: 'e-003', service_type: 'Blade Sharpening', interval_hours: 100, interval_days: null, last_completed_at_hours: 0, last_completed_at_date: null, next_due_at_hours: 100, next_due_at_date: null, source: 'manual', is_confirmed: false, notes: 'Check blade condition before sharpening', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-04-15T00:00:00Z' },
+];

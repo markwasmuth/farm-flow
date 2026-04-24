@@ -1,0 +1,143 @@
+{
+  "headers": [
+    "Zone #",
+    "Zone Name",
+    "Emoji",
+    "Irrigation",
+    "Managed By",
+    "Description",
+    "Grass Type / Notes"
+  ],
+  "rows": [
+    {
+      "_row": 2,
+      "Zone #": 1,
+      "Zone Name": "Front of House",
+      "Emoji": "🏠",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Main front beds — house entrance and foundation plantings",
+      "Grass Type / Notes": "Warm season bermuda adjacent"
+    },
+    {
+      "_row": 3,
+      "Zone #": 2,
+      "Zone Name": "Driveway Rock Wall",
+      "Emoji": "🚗",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Long rock wall bed along driveway",
+      "Grass Type / Notes": ""
+    },
+    {
+      "_row": 4,
+      "Zone #": 3,
+      "Zone Name": "Hill by Driveway",
+      "Emoji": "⛰️",
+      "Irrigation": "NO – Rain Only",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Hillside planting with Magnolia and 20 Distylium shrubs. Hand water weekly until established.",
+      "Grass Type / Notes": ""
+    },
+    {
+      "_row": 5,
+      "Zone #": 4,
+      "Zone Name": "HVAC & Pool Side",
+      "Emoji": "🔧",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Bed along HVAC unit and pool equipment side of house",
+      "Grass Type / Notes": ""
+    },
+    {
+      "_row": 6,
+      "Zone #": 5,
+      "Zone Name": "Pool Area",
+      "Emoji": "🏊",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Beds surrounding the pool — Windmill Palms, Privet hedge, Roses, Loropetalum",
+      "Grass Type / Notes": ""
+    },
+    {
+      "_row": 7,
+      "Zone #": 6,
+      "Zone Name": "Side Yard (TifTuf Side)",
+      "Emoji": "🌳",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Side yard on TifTuf bermuda side — Gardenias, Hydrangeas, Crapemyrtle, Willow Oaks, Dogwood, Shore Juniper",
+      "Grass Type / Notes": "TifTuf Bermuda grass side"
+    },
+    {
+      "_row": 8,
+      "Zone #": 7,
+      "Zone Name": "Barn / Apartment",
+      "Emoji": "🏚️",
+      "Irrigation": "NO – Rain Only",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Area around barn and apartment building. Firepower Nandina only. Hand water weekly first season.",
+      "Grass Type / Notes": ""
+    },
+    {
+      "_row": 9,
+      "Zone #": 8,
+      "Zone Name": "Riding Ring End",
+      "Emoji": "🐎",
+      "Irrigation": "NO – Rain Only",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Hill end of riding ring facing ditch. Christmas Jewel Holly only. Hand water weekly first season.",
+      "Grass Type / Notes": ""
+    },
+    {
+      "_row": 10,
+      "Zone #": 9,
+      "Zone Name": "TifTuf Bermuda Lawn",
+      "Emoji": "🌿",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Carolina Turf (Professional)",
+      "Description": "Warm season bermuda lawn — one side of house. PROFESSIONALLY MANAGED by Carolina Turf. Do not double-fertilize.",
+      "Grass Type / Notes": "TifTuf Bermuda — Cynodon dactylon 'TifTuf'"
+    },
+    {
+      "_row": 11,
+      "Zone #": 10,
+      "Zone Name": "Tahoma 31 Bermuda Lawn",
+      "Emoji": "🌿",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Carolina Turf (Professional)",
+      "Description": "Warm season bermuda lawn — other side of house. PROFESSIONALLY MANAGED by Carolina Turf. Do not double-fertilize.",
+      "Grass Type / Notes": "Tahoma 31 Bermuda — Oklahoma State origin. Athletic field grade."
+    },
+    {
+      "_row": 12,
+      "Zone #": 11,
+      "Zone Name": "Fescue Lawn (House)",
+      "Emoji": "🍃",
+      "Irrigation": "YES – Irrigated",
+      "Managed By": "Property Owner / Worker",
+      "Description": "Cool season fescue around house areas. Opposite fertilizer schedule from bermuda — fertilize in FALL not spring.",
+      "Grass Type / Notes": "Tall Fescue — Festuca arundinacea"
+    },
+    {
+      "_row": 13,
+      "Zone #": 12,
+      "Zone Name": "Horse Pasture",
+      "Emoji": "🐴",
+      "Irrigation": "NO – Rain Only",
+      "Managed By": "Property Owner / Worker",
+      "Description": "9 acres of tall fescue horse fields. Manure applied April 2026. CONFIRM endophyte status with vet if pregnant mares on property.",
+      "Grass Type / Notes": "Tall Fescue — confirm endophyte-free for horse safety"
+    },
+    {
+      "_row": 14,
+      "Zone #": 13,
+      "Zone Name": "Potted Citrus",
+      "Emoji": "🍋",
+      "Irrigation": "Manual Watering",
+      "Managed By": "Property Owner",
+      "Description": "Lemon and lime trees in pots. Move outdoors mid-April, bring indoors before first frost (mid-Oct). Future greenhouse planned.",
+      "Grass Type / Notes": "Container citrus — dwarf varieties"
+    }
+  ]
+}

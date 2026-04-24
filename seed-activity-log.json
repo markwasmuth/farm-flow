@@ -1,0 +1,45 @@
+{
+  "headers": [
+    "Log ID",
+    "Date",
+    "Zone #",
+    "Zone Name",
+    "Task Type",
+    "Plant / Area",
+    "Product Used",
+    "Notes",
+    "Completed By",
+    "Weather",
+    "Photo Taken?"
+  ],
+  "rows": [
+    {
+      "_row": 2,
+      "Log ID": 1,
+      "Date": "April 2026",
+      "Zone #": "ALL",
+      "Zone Name": "All Zones",
+      "Task Type": "FERTILIZE",
+      "Plant / Area": "All landscape beds",
+      "Product Used": "13-13-13 balanced granular fertilizer",
+      "Notes": "Applied 13-13-13 to all landscape beds across entire property. Good baseline — switch to targeted fertilizers per plant going forward.",
+      "Completed By": "Mark Wasmuth",
+      "Weather": "Spring",
+      "Photo Taken?": "No"
+    },
+    {
+      "_row": 3,
+      "Log ID": 2,
+      "Date": "April 2026",
+      "Zone #": 12,
+      "Zone Name": "Horse Pasture",
+      "Task Type": "FERTILIZE",
+      "Plant / Area": "9 acres pasture fescue",
+      "Product Used": "Manure (composted)",
+      "Notes": "Applied manure with spreader to all 9 acres of horse pasture fescue fields. Counts as first N application of spring season.",
+      "Completed By": "Mark Wasmuth",
+      "Weather": "Spring",
+      "Photo Taken?": "No"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  /* Rock Bottom Farm design tokens — Material Design 3 inspired, emerald palette */
+  --rbf-primary: #0d631b;
+  --rbf-primary-container: #2e7d32;
+  --rbf-on-primary: #ffffff;
+  --rbf-background: #f7fbf0;
+  --rbf-surface: #f7fbf0;
+  --rbf-surface-low: #f1f5eb;
+  --rbf-surface-high: #e5eadf;
+  --rbf-surface-highest: #e0e4da;
+  --rbf-surface-container: #ebefe5;
+  --rbf-on-surface: #181d17;
+  --rbf-on-surface-variant: #40493d;
+  --rbf-outline-variant: #bfcaba;
+
+  /* Status colors */
+  --rbf-urgent: #dc2626;
+  --rbf-soon: #ea580c;
+  --rbf-later: #6b7280;
+  --rbf-blocked: #dc2626;
+  --rbf-waiting: #ea580c;
+  --rbf-vendor: #7c3aed;
+  --rbf-completed: #16a34a;
+  --rbf-follow-up: #ca8a04;
+}
+
+@theme inline {
+  --color-rbf-primary: var(--rbf-primary);
+  --color-rbf-primary-container: var(--rbf-primary-container);
+  --color-rbf-on-primary: var(--rbf-on-primary);
+  --color-rbf-bg: var(--rbf-background);
+  --color-rbf-surface: var(--rbf-surface);
+  --color-rbf-surface-low: var(--rbf-surface-low);
+  --color-rbf-surface-high: var(--rbf-surface-high);
+  --color-rbf-surface-highest: var(--rbf-surface-highest);
+  --color-rbf-on-surface: var(--rbf-on-surface);
+  --color-rbf-on-surface-variant: var(--rbf-on-surface-variant);
+  --color-rbf-outline: var(--rbf-outline-variant);
+  --color-rbf-urgent: var(--rbf-urgent);
+  --color-rbf-soon: var(--rbf-soon);
+  --color-rbf-later: var(--rbf-later);
+  --color-rbf-blocked: var(--rbf-blocked);
+  --color-rbf-waiting: var(--rbf-waiting);
+  --color-rbf-vendor: var(--rbf-vendor);
+  --color-rbf-completed: var(--rbf-completed);
+  --color-rbf-follow-up: var(--rbf-follow-up);
+}
+
+body {
+  background: var(--rbf-background);
+  color: var(--rbf-on-surface);
+}
